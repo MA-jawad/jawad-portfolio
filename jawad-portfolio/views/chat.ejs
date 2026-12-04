@@ -1,0 +1,87 @@
+<%- include('partials/head', { bodyClass: 'chat' }) %>
+
+<section class="wrap page-hero compact">
+  <p class="label">Recruiters' lounge</p>
+  <h1>Chat with me</h1>
+  <p class="lede">One common room for every recruiter who visits, plus a private line straight to me.</p>
+</section>
+
+<section class="wrap chat-shell" id="chat-root" data-mode="guest">
+
+  <!-- Step A: join form (shown until you've joined on this device) -->
+  <div class="join" id="join" hidden>
+    <div class="join-note">
+      <h2 class="hand">How it works</h2>
+      <ol>
+        <li><strong>Introduce yourself</strong> with your name, company, and an email or phone number.</li>
+        <li><strong>Common room</strong>: everyone here sees your name and company. Your contact details don't appear there.</li>
+        <li><strong>Private</strong>: a 1-to-1 line with me, for things you'd rather not post in the room.</li>
+      </ol>
+      <p class="small muted">Your contact details are only visible to me, so I can follow up. This device remembers you, so you can come back to the conversation later.</p>
+    </div>
+
+    <form class="join-form" id="join-form" novalidate>
+      <h2>Join the room</h2>
+      <label><span>Your name <span class="req">*</span></span>
+        <input name="name" autocomplete="name" required maxlength="60" placeholder="Priya Sharma">
+        <small class="err" data-for="name"></small>
+      </label>
+      <label><span>Company / organisation <span class="req">*</span></span>
+        <input name="company" autocomplete="organization" required maxlength="80" placeholder="Acme AI Labs">
+        <small class="err" data-for="company"></small>
+      </label>
+      <div class="row-2">
+        <label>Work email
+          <input name="email" type="email" autocomplete="email" maxlength="120" placeholder="priya@acme.ai">
+          <small class="err" data-for="email"></small>
+        </label>
+        <label>Phone
+          <input name="phone" type="tel" autocomplete="tel" maxlength="25" placeholder="+91 98xxxxxxxx">
+          <small class="err" data-for="phone"></small>
+        </label>
+      </div>
+      <small class="err" data-for="contact"></small>
+      <label><span>Hiring for <span class="muted">(optional)</span></span>
+        <input name="hiringFor" maxlength="80" placeholder="e.g. AI Engineer, 2027 batch">
+      </label>
+      <button class="btn btn-ink" type="submit">Enter the chat room →</button>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+
+  <!-- Step B: the chat itself -->
+  <div class="chat-app" id="chat-app" hidden>
+    <div class="chat-top">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" data-room="common" aria-selected="true">Common room <span class="badge" data-badge="common" hidden></span></button>
+        <button class="tab" role="tab" data-room="dm" aria-selected="false">Private · <span data-owner-name>Jawad</span> <span class="badge" data-badge="dm" hidden></span></button>
+      </div>
+      <p class="presence"><span class="status-dot" data-owner-dot></span> <span data-owner-status>connecting…</span></p>
+    </div>
+
+    <div class="chat-body">
+      <div class="chat-main">
+        <p class="room-hint" data-hint></p>
+        <ol class="messages" id="messages" aria-live="polite"></ol>
+        <p class="typing" data-typing></p>
+        <form class="composer" id="composer">
+          <label class="sr-only" for="msg">Message</label>
+          <textarea id="msg" rows="1" maxlength="1000" placeholder="Write a message…" required></textarea>
+          <button class="btn btn-ink" type="submit" aria-label="Send">Send</button>
+        </form>
+      </div>
+      <aside class="people">
+        <h3>In the room <span data-online-count>0</span></h3>
+        <ul id="people"></ul>
+        <p class="small muted">Signed in as <strong data-me-name></strong>. <button class="link-btn" id="leave">Not you?</button></p>
+      </aside>
+    </div>
+  </div>
+
+  <div class="chat-banned" id="banned" hidden>
+    <h2>You've been removed from the chat.</h2>
+    <p>If you think this is a mistake, reach out by email.</p>
+  </div>
+</section>
+
+<%- include('partials/footer', { scripts: ['/socket.io/socket.io.js', '/js/chat.js'] }) %>

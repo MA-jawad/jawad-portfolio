@@ -1,0 +1,60 @@
+<%- include('partials/head', { bodyClass: 'admin' }) %>
+
+<section class="wrap admin-head">
+  <div>
+    <p class="label">Owner dashboard</p>
+    <h1>Inbox</h1>
+  </div>
+  <div class="btn-row">
+    <a class="btn btn-outline" href="/admin/recruiters.csv">Download recruiters (CSV)</a>
+    <form method="post" action="/admin/logout"><button class="btn btn-ink" type="submit">Log out</button></form>
+  </div>
+</section>
+
+<section class="wrap chat-shell" id="chat-root" data-mode="owner">
+  <div class="admin-app">
+    <aside class="threads">
+      <button class="thread active" data-thread="common">
+        <span class="t-name">Common room</span>
+        <span class="t-sub">Everyone</span>
+        <span class="badge" data-badge="common" hidden></span>
+      </button>
+      <h3>Recruiters <span data-user-count>0</span></h3>
+      <div id="threads"></div>
+    </aside>
+
+    <div class="chat-main">
+      <div class="admin-convo-head">
+        <button class="link-btn back-btn" id="back" aria-label="Back to conversations">← all</button>
+        <h2 data-convo-title>Common room</h2>
+        <p class="presence small"><span data-online-count>0</span> recruiters online</p>
+      </div>
+      <ol class="messages" id="messages" aria-live="polite"></ol>
+      <p class="typing" data-typing></p>
+      <form class="composer" id="composer">
+        <label class="sr-only" for="msg">Message</label>
+        <textarea id="msg" rows="1" maxlength="1000" placeholder="Reply as owner…" required></textarea>
+        <button class="btn btn-ink" type="submit">Send</button>
+      </form>
+    </div>
+
+    <aside class="detail" id="detail" hidden>
+      <h3 data-d="name"></h3>
+      <p class="muted" data-d="company"></p>
+      <dl>
+        <div><dt>Email</dt><dd data-d="email"></dd></div>
+        <div><dt>Phone</dt><dd data-d="phone"></dd></div>
+        <div><dt>Hiring for</dt><dd data-d="hiringFor"></dd></div>
+        <div><dt>Joined</dt><dd data-d="createdAt"></dd></div>
+        <div><dt>Last seen</dt><dd data-d="lastSeen"></dd></div>
+      </dl>
+      <div class="detail-actions">
+        <button class="btn btn-outline small" id="ban">Ban</button>
+        <button class="btn btn-outline small" id="ban-purge">Ban + delete messages</button>
+        <button class="btn btn-outline small" id="unban" hidden>Unban</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<%- include('partials/footer', { scripts: ['/socket.io/socket.io.js', '/js/chat.js'] }) %>

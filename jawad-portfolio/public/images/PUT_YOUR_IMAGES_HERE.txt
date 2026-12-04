@@ -1,0 +1,7 @@
+Put your images in this folder with these exact names:
+  who-i-am.png     (Who I Am, 4:3)
+  my-skills.png    (My Skills, 4:3)
+  future-goal.png  (My Future Goal, 4:3)
+  profile.jpg      (your photo, portrait, optional)
+.jpg / .png / .webp all work. Until they exist, the site uses the sketches in fallback/.
+See IMAGE_PROMPTS.md for the prompts.

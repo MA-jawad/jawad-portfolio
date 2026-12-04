@@ -1,0 +1,44 @@
+<%- include('partials/head', { bodyClass: 'goal' }) %>
+
+<section class="wrap page-hero split">
+  <div>
+    <p class="label">Section 03</p>
+    <h1>My Future Goal</h1>
+    <p class="goal-headline"><mark><%= p.goal.headline %></mark></p>
+    <p class="lede"><%= p.goal.summary %></p>
+  </div>
+  <div class="polaroid tilt-r"><span class="tape" aria-hidden="true"></span><img src="<%= img('future-goal') %>" alt="Illustration representing Jawad's future goal" width="600" height="450"></div>
+</section>
+
+<section class="wrap">
+  <h2>Roles I'm aiming for</h2>
+  <ul class="chips big">
+    <% p.goal.roles.forEach(r => { %><li><%= r %></li><% }) %>
+  </ul>
+</section>
+
+<section class="wrap">
+  <h2>The road map</h2>
+  <ol class="roadmap">
+    <% p.goal.roadmap.forEach((r, i) => { %>
+      <li>
+        <span class="dot" aria-hidden="true"><%= i + 1 %></span>
+        <div><h3><%= r.when %></h3><p><%= r.what %></p></div>
+      </li>
+    <% }) %>
+  </ol>
+</section>
+
+<section class="wrap cta">
+  <div class="sticky">
+    <span class="pin" aria-hidden="true"></span>
+    <h2>Hiring?</h2>
+    <p><%= p.goal.lookingFor %></p>
+    <div class="btn-row">
+      <a class="btn btn-ink" href="/chat">Open the chat room →</a>
+      <% if (p.links.resume) { %><a class="btn btn-outline" href="/resume" target="_blank" rel="noopener">Download resume</a><% } %>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

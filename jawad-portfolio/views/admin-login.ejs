@@ -1,0 +1,15 @@
+<%- include('partials/head', { bodyClass: 'admin-login' }) %>
+
+<section class="wrap page-hero compact center">
+  <p class="label">Owner only</p>
+  <h1>Owner login</h1>
+  <form class="login-form" method="post" action="/admin/login">
+    <label>Password
+      <input type="password" name="password" autocomplete="current-password" required autofocus>
+    </label>
+    <% if (error) { %><p class="err show"><%= error %></p><% } %>
+    <button class="btn btn-ink" type="submit">Log in</button>
+  </form>
+</section>
+
+<%- include('partials/footer') %>

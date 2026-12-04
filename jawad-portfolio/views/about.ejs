@@ -1,0 +1,80 @@
+<%- include('partials/head', { bodyClass: 'about' }) %>
+
+<section class="wrap page-hero split">
+  <div>
+    <p class="label">Section 01</p>
+    <h1>Who I Am</h1>
+    <p class="lede"><%= p.whoIAm.summary %></p>
+  </div>
+  <div class="polaroid tilt-r"><span class="tape" aria-hidden="true"></span><img src="<%= img('who-i-am') %>" alt="Illustration representing who Jawad is" width="600" height="450"></div>
+</section>
+
+<section class="wrap two-col">
+  <div>
+    <h2>In my friends' words</h2>
+    <p class="big-quote"><%= p.whoIAm.personality %></p>
+    <ul class="circled">
+      <% p.whoIAm.traits.forEach(t => { %><li><%= t %></li><% }) %>
+    </ul>
+  </div>
+
+  <aside class="facts">
+    <h2 class="hand">Quick facts</h2>
+    <dl>
+      <div><dt>Name</dt><dd><%= p.fullName %></dd></div>
+      <div><dt>Age</dt><dd><%= age %></dd></div>
+      <div><dt>Based in</dt><dd><%= p.city %></dd></div>
+      <div><dt>Studying</dt><dd><%= p.education[0].detail %><%= p.education[0].branch ? ', ' + p.education[0].branch : '' %>, <%= p.education[0].school %></dd></div>
+      <div><dt>Graduating</dt><dd><%= p.education[0].when.replace('Graduating ', '') %></dd></div>
+      <div><dt>Aiming for</dt><dd><%= p.goal.roles[0] %></dd></div>
+      <% if (p.links.linkedin || p.links.github || p.links.resume) { %>
+      <div><dt>Find me</dt><dd class="inline-links">
+        <% if (p.links.linkedin) { %><a href="<%= p.links.linkedin %>" target="_blank" rel="noopener">LinkedIn</a><% } %>
+        <% if (p.links.github) { %><a href="<%= p.links.github %>" target="_blank" rel="noopener">GitHub</a><% } %>
+        <% if (p.links.resume) { %><a href="/resume" target="_blank" rel="noopener">Resume</a><% } %>
+      </dd></div>
+      <% } %>
+    </dl>
+  </aside>
+</section>
+
+<section class="wrap">
+  <h2>Education</h2>
+  <ol class="timeline">
+    <% p.education.forEach(e => { %>
+      <li>
+        <h3><%= e.school %></h3>
+        <p><%= e.detail %><%= e.branch ? ' · ' + e.branch : '' %></p>
+        <p class="meta"><span class="hl"><%= e.score %></span><%= e.when ? ' · ' + e.when : '' %></p>
+      </li>
+    <% }) %>
+  </ol>
+</section>
+
+<section class="wrap">
+  <h2>Experience</h2>
+  <div class="index-cards">
+    <% p.experience.forEach(x => { %>
+      <article class="index-card">
+        <p class="meta"><%= x.when || '—' %></p>
+        <h3><%= x.org %></h3>
+        <p><strong><%= x.role %></strong></p>
+        <% if (x.note) { %><p><%= x.note %></p><% } %>
+        <% if (x.link) { %><p><a href="<%= x.link %>" target="_blank" rel="noopener"><%= x.linkLabel || 'View' %> ↗</a></p><% } %>
+      </article>
+    <% }) %>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Off the keyboard</h2>
+  <div class="hobbies">
+    <% p.whoIAm.hobbies.forEach(h => { %>
+      <div class="hobby"><h3 class="hand"><%= h.label %></h3><p><%= h.note %></p></div>
+    <% }) %>
+  </div>
+</section>
+
+<section class="wrap next-link"><a href="/skills" class="btn btn-ink">Next: My Skills →</a></section>
+
+<%- include('partials/footer') %>

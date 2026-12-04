@@ -1,0 +1,41 @@
+<%- include('partials/head', { bodyClass: 'projects' }) %>
+
+<section class="wrap page-hero">
+  <p class="label">Things I've built</p>
+  <h1>Projects</h1>
+  <p class="lede">Each one started with a real person who had a real problem. Want a walkthrough or a demo? <a href="/chat">Ask me in the chat room.</a></p>
+</section>
+
+<section class="wrap project-list">
+  <% p.projects.forEach((pr, i) => { %>
+    <article class="project">
+      <div class="project-num" aria-hidden="true"><%= String(i + 1).padStart(2, '0') %></div>
+      <div class="project-body">
+        <p class="label"><%= pr.kicker %></p>
+        <h2><%= pr.name %> <span class="stamp"><%= pr.status %></span></h2>
+
+        <div class="project-cols">
+          <div>
+            <h3 class="hand">The problem</h3>
+            <p><%= pr.problem %></p>
+            <h3 class="hand">What I built</h3>
+            <p><%= pr.built %></p>
+          </div>
+          <div>
+            <h3 class="hand">Highlights</h3>
+            <ul class="ticks">
+              <% pr.features.forEach(f => { %><li><%= f %></li><% }) %>
+            </ul>
+          </div>
+        </div>
+
+        <ul class="chips">
+          <% pr.tech.forEach(t => { %><li><%= t %></li><% }) %>
+        </ul>
+        <% if (pr.link) { %><p><a class="btn btn-outline" href="<%= pr.link %>" target="_blank" rel="noopener">View project →</a></p><% } %>
+      </div>
+    </article>
+  <% }) %>
+</section>
+
+<%- include('partials/footer') %>

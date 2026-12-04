@@ -1,0 +1,103 @@
+<%- include('partials/head', { bodyClass: 'home' }) %>
+
+<section class="hero wrap">
+  <div class="hero-copy">
+    <p class="label">Hello, I'm <%= p.fullName %></p>
+    <h1 class="hero-title">I build AI that works for <mark>real people</mark>, and I don't quit until it does.</h1>
+    <p class="lede"><%= p.headline %>. Final-year student at IIITDM Kurnool, based in <%= p.city %>.</p>
+    <div class="btn-row">
+      <a class="btn btn-ink" href="/projects">See my work</a>
+      <a class="btn btn-outline" href="/chat">Recruiters: chat with me →</a>
+    </div>
+    <p class="social">
+      <% if (p.links.linkedin) { %><a href="<%= p.links.linkedin %>" target="_blank" rel="noopener">LinkedIn</a><% } %>
+      <% if (p.links.github) { %><a href="<%= p.links.github %>" target="_blank" rel="noopener">GitHub</a><% } %>
+      <% if (p.links.resume) { %><a href="/resume" target="_blank" rel="noopener">Resume ↓</a><% } %>
+      <% if (p.links.email) { %><a href="mailto:<%= p.links.email %>">Email</a><% } %>
+    </p>
+  </div>
+
+  <figure class="hero-photo">
+    <div class="polaroid tilt-r">
+      <span class="tape" aria-hidden="true"></span>
+      <img src="<%= img('profile') %>" alt="Portrait of <%= p.shortName %>" width="420" height="480">
+    </div>
+    <figcaption class="hand note-arrow">↖ that's me, probably thinking about transformers</figcaption>
+  </figure>
+</section>
+
+<section class="blackout-wrap wrap" aria-labelledby="blackout-cap">
+  <div class="clipping">
+    <p class="blackout" aria-hidden="true">
+      <span class="blk">Most people stop when the model refuses to converge, when the data is messy, when the deadline is tomorrow.</span>
+      <span class="keep">I</span>
+      <span class="blk">have learned that the answer is usually one more attempt, so I</span>
+      <span class="keep">never</span>
+      <span class="blk">let a hard bug or a long night make me</span>
+      <span class="keep">quit.</span>
+    </p>
+    <p class="sr-only">I never quit.</p>
+  </div>
+  <p id="blackout-cap" class="hand caption">↑ a blackout poem about how I work</p>
+</section>
+
+<section class="wrap three" aria-labelledby="three-title">
+  <div class="section-head">
+    <p class="label">The short version</p>
+    <h2 id="three-title">Three things to know about me</h2>
+  </div>
+
+  <div class="cards-3">
+    <article class="card-sec">
+      <a href="/about" class="card-link">
+        <div class="polaroid tilt-l"><span class="tape" aria-hidden="true"></span><img src="<%= img('who-i-am') %>" alt="Illustration: Who I Am" loading="lazy" width="600" height="450"></div>
+        <p class="num">01</p>
+        <h3>Who I Am</h3>
+        <p><%= p.whoIAm.personality.split('. ')[0] %>.</p>
+        <span class="more">read more →</span>
+      </a>
+    </article>
+    <article class="card-sec">
+      <a href="/skills" class="card-link">
+        <div class="polaroid tilt-r"><span class="tape" aria-hidden="true"></span><img src="<%= img('my-skills') %>" alt="Illustration: My Skills" loading="lazy" width="600" height="450"></div>
+        <p class="num">02</p>
+        <h3>My Skills</h3>
+        <p>NLP, transformers and LLMs, built on solid Python and DSA, with enough web skills to ship my models.</p>
+        <span class="more">read more →</span>
+      </a>
+    </article>
+    <article class="card-sec">
+      <a href="/goal" class="card-link">
+        <div class="polaroid tilt-l2"><span class="tape" aria-hidden="true"></span><img src="<%= img('future-goal') %>" alt="Illustration: My Future Goal" loading="lazy" width="600" height="450"></div>
+        <p class="num">03</p>
+        <h3>My Future Goal</h3>
+        <p><%= p.goal.headline %></p>
+        <span class="more">read more →</span>
+      </a>
+    </article>
+  </div>
+</section>
+
+<section class="wrap featured">
+  <div class="featured-box">
+    <p class="label">Featured project</p>
+    <% const fp = p.projects[0]; %>
+    <h2><%= fp.name %> <span class="stamp"><%= fp.status %></span></h2>
+    <p class="lede"><%= fp.built %></p>
+    <ul class="ticks">
+      <% fp.features.forEach(f => { %><li><%= f %></li><% }) %>
+    </ul>
+    <a class="btn btn-ink" href="/projects">All projects →</a>
+  </div>
+</section>
+
+<section class="wrap cta">
+  <div class="sticky">
+    <span class="pin" aria-hidden="true"></span>
+    <h2>Recruiters 👋</h2>
+    <p>This site has a <strong>live group chat</strong>. Drop in, introduce your team, ask me anything, or message me privately. No account needed: just your name, company and a way to reach you.</p>
+    <a class="btn btn-ink" href="/chat">Open the chat room →</a>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

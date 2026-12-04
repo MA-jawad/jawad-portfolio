@@ -1,0 +1,26 @@
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-sign">
+      <p class="hand big">Thanks for stopping by.</p>
+      <p>Made with prompts, ink and a stubborn attitude by <%= p.fullName %>.<br>
+      Built for Samsung Innovation Campus · Lab 2: Personal Branding with Vibe Coding.</p>
+    </div>
+    <ul class="footer-links">
+      <% if (p.links.email) { %><li><a href="mailto:<%= p.links.email %>">email</a></li><% } %>
+      <% if (p.links.linkedin) { %><li><a href="<%= p.links.linkedin %>" target="_blank" rel="noopener">linkedin</a></li><% } %>
+      <% if (p.links.github) { %><li><a href="<%= p.links.github %>" target="_blank" rel="noopener">github</a></li><% } %>
+      <% if (p.links.resume) { %><li><a href="/resume" target="_blank" rel="noopener">resume</a></li><% } %>
+      <li><a href="/chat">chat room</a></li>
+      <li><a href="<%= isOwner ? '/admin' : '/admin/login' %>" class="muted">owner</a></li>
+    </ul>
+    <p class="copyright">© <%= year %> <%= p.logoName %></p>
+  </div>
+</footer>
+
+<script src="/js/main.js" defer></script>
+<% if (typeof scripts !== 'undefined') { scripts.forEach(s => { %><script src="<%= s %>" defer></script>
+<% }) } %>
+</body>
+</html>

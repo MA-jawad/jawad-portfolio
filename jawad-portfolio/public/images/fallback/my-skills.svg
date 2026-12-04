@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><defs><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs>
+<rect width="800" height="600" fill="#f5efe3"/>
+<g filter="url(#rough)" stroke="#161412" stroke-width="4.5" stroke-linecap="round" fill="none">
+  <path d="M400 300L220 170M400 300L590 160M400 300L200 410M400 300L600 420M400 300L400 110M400 300L400 500M220 170L400 110M590 160L400 110M200 410L400 500M600 420L400 500" stroke-dasharray="2 12"/>
+  <circle cx="400" cy="300" r="92" fill="#ffe25a"/>
+  <g fill="#fffdf8">
+    <circle cx="220" cy="170" r="56"/><circle cx="590" cy="160" r="56"/>
+    <circle cx="200" cy="410" r="56"/><circle cx="600" cy="420" r="56"/>
+    <circle cx="400" cy="110" r="46"/><circle cx="400" cy="500" r="46"/>
+  </g>
+</g>
+<g font-family="Caveat, 'Comic Sans MS', cursive" font-weight="700" fill="#161412" text-anchor="middle">
+  <text x="400" y="296" font-size="46">LLMs</text>
+  <text x="400" y="330" font-size="26" fill="#c8372d">+ transformers</text>
+  <text x="220" y="180" font-size="36">NLP</text>
+  <text x="590" y="170" font-size="36">RAG</text>
+  <text x="200" y="420" font-size="32">Python</text>
+  <text x="600" y="416" font-size="26">Tensor</text><text x="600" y="442" font-size="26">Flow</text>
+  <text x="400" y="120" font-size="30">DSA</text>
+  <text x="400" y="510" font-size="28">web</text>
+</g>
+<g font-family="'IBM Plex Mono', monospace" font-size="26" fill="#c8372d"><text x="40" y="70">{ }</text><text x="700" y="560">&lt;/&gt;</text></g>
+</svg>

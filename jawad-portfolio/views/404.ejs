@@ -1,0 +1,10 @@
+<%- include('partials/head', { bodyClass: 'notfound' }) %>
+
+<section class="wrap page-hero center">
+  <p class="label">404</p>
+  <h1><%= title %></h1>
+  <p class="lede"><%= message || "This page wandered off. Even I can't grind it back into existence." %></p>
+  <div class="btn-row center"><a class="btn btn-ink" href="/">Back home</a><a class="btn btn-outline" href="/chat">Chat room</a></div>
+</section>
+
+<%- include('partials/footer') %>

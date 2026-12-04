@@ -1,0 +1,39 @@
+<%- include('partials/head', { bodyClass: 'skills' }) %>
+
+<section class="wrap page-hero split">
+  <div>
+    <p class="label">Section 02</p>
+    <h1>My Skills</h1>
+    <p class="lede"><%= p.skills.intro %></p>
+  </div>
+  <div class="polaroid tilt-l"><span class="tape" aria-hidden="true"></span><img src="<%= img('my-skills') %>" alt="Illustration representing Jawad's skills" width="600" height="450"></div>
+</section>
+
+<section class="wrap">
+  <h2>Technical</h2>
+  <div class="index-cards skills-grid">
+    <% p.skills.groups.forEach((g, i) => { %>
+      <article class="index-card <%= i === 0 ? 'feature' : '' %>">
+        <span class="stamp small"><%= g.level %></span>
+        <h3><%= g.title %></h3>
+        <ul class="chips">
+          <% g.items.forEach(s => { %><li><%= s %></li><% }) %>
+        </ul>
+      </article>
+    <% }) %>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>How I work</h2>
+  <p class="sub">The soft skills: the things that don't fit in a requirements.txt.</p>
+  <ol class="soft-list">
+    <% p.skills.soft.forEach(s => { %>
+      <li><h3><%= s.title %></h3><p><%= s.note %></p></li>
+    <% }) %>
+  </ol>
+</section>
+
+<section class="wrap next-link"><a href="/projects" class="btn btn-outline">See them in projects →</a> <a href="/goal" class="btn btn-ink">Next: My Future Goal →</a></section>
+
+<%- include('partials/footer') %>

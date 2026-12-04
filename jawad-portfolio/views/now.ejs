@@ -1,0 +1,17 @@
+<%- include('partials/head', { bodyClass: 'now' }) %>
+
+<section class="wrap page-hero">
+  <p class="label">Updated <%= p.now.updated %></p>
+  <h1>What I'm doing now</h1>
+  <p class="lede">A "now page" is a snapshot of what has my attention at the moment, not a history.</p>
+</section>
+
+<section class="wrap">
+  <div class="notepad">
+    <ul>
+      <% p.now.items.forEach(n => { %><li><%= n %></li><% }) %>
+    </ul>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
