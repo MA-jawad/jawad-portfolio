@@ -3,8 +3,8 @@
 **Aspiring AI Engineer · NLP, LLMs & applied machine learning**
 Final-year B.Tech (Artificial Intelligence & Data Science) · IIITDM Kurnool · Graduating 2027
 
-🔗 **Live site:** https://jawad-portfolio.onrender.com
-💬 **Recruiters:** there's a live chat room on the site at [`/chat`](https://jawad-portfolio.onrender.com/chat). Come say hi.
+🔗 **Live site:** (https://jawad-portfolio-21x7.onrender.com/)
+💬 **Recruiters:** there's a live chat room on the site at [`/chat`](https://jawad-portfolio-21x7.onrender.com/chat). Come say hi.
 
 > The site runs on a free server that sleeps when idle, so the first visit may take about 30–60 seconds to load. After that it's fast.
 
